@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raghul L</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --bg3: #1a1a26;
+    --accent: #7c5cfc;
+    --accent2: #a78bfa;
+    --accent-glow: rgba(124,92,252,0.18);
+    --text: #f0eeff;
+    --text2: #9d9ab8;
+    --text3: #5c5a78;
+    --border: rgba(124,92,252,0.15);
+    --border2: rgba(255,255,255,0.07);
+    --game-green: #22d3a0;
+    --game-green-dim: rgba(34,211,160,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border2);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px; color: var(--text2); text-decoration: none;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* --- SECTIONS --- */
+  section { padding: 5rem 2.5rem; max-width: 1000px; margin: 0 auto; }
+
+  /* --- HERO --- */
+  .hero {
+    padding-top: 10rem;
+    padding-bottom: 4rem;
+    position: relative;
+  }
+  .hero-glow {
+    position: absolute; top: 6rem; left: -8rem;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent2);
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 100px; padding: 5px 14px;
+    margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--game-green);
+    box-shadow: 0 0 6px var(--game-green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 7vw, 76px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .name-accent { color: var(--accent2); }
+  .hero-sub {
+    font-size: 16px; color: var(--text2); max-width: 520px;
+    line-height: 1.75; margin-bottom: 2rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .hero-tag {
+    font-size: 12px; color: var(--text2);
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 5px 12px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 12px 24px; border-radius: 10px;
+    cursor: pointer; border: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .btn-fill {
+    background: var(--accent); color: #fff;
+  }
+  .btn-fill:hover { background: #6b4ef0; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--text); }
+
+  /* --- SECTION LABELS --- */
+  .sec-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    color: var(--text);
+  }
+
+  /* --- DIVIDER --- */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border2);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* --- ABOUT --- */
+  .about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: start; }
+  .about-text { font-size: 15px; color: var(--text2); line-height: 1.85; }
+  .about-text p + p { margin-top: 1rem; }
+  .stat-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .stat {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 1.2rem;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px; font-weight: 800;
+    color: var(--accent2); margin-bottom: 4px;
+  }
+  .stat-lbl { font-size: 12px; color: var(--text3); }
+
+  /* --- EXPERIENCE --- */
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px; padding: 1.5rem 1.75rem;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+    border-radius: 3px 0 0 3px;
+  }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+  .exp-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--accent-glow); color: var(--accent2);
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 100px; padding: 3px 12px;
+  }
+  .exp-company { font-size: 13px; color: var(--text3); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--text2); line-height: 1.65;
+    padding: 3px 0 3px 18px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▹'; position: absolute; left: 0;
+    color: var(--accent); font-size: 13px;
+  }
+
+  /* --- SKILLS --- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .skill-card {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 16px; padding: 1.25rem 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border); }
+  .skill-head {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    margin-bottom: 12px;
+  }
+  .skill-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--accent-glow); color: var(--accent2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag {
+    font-size: 11px; color: var(--text3);
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 3px 10px;
+  }
+
+  /* --- PROJECTS --- */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .proj-card {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 18px; padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(124,92,252,0.4); transform: translateY(-3px); }
+  .proj-emoji {
+    font-size: 28px; margin-bottom: 1rem;
+    width: 52px; height: 52px;
+    background: var(--bg3); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .proj-desc { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 1.1rem; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ptag {
+    font-size: 11px; color: var(--accent2);
+    background: var(--accent-glow);
+    border: 1px solid rgba(124,92,252,0.2);
+    border-radius: 6px; padding: 3px 9px;
+  }
+
+  /* --- GAMES --- */
+  .games-intro { font-size: 14px; color: var(--text2); margin-bottom: 1.5rem; line-height: 1.7; }
+  .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .game-card {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.2s;
+  }
+  .game-card:hover { border-color: var(--game-green-dim); border-color: rgba(34,211,160,0.25); }
+  .game-em { font-size: 24px; }
+  .game-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .game-yrs { font-size: 11px; color: var(--text3); }
+  .game-yrs span { color: var(--game-green); font-weight: 500; }
+
+  /* --- ACHIEVEMENTS --- */
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+  .ach-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 12px; padding: 0.9rem 1.1rem;
+    font-size: 13px; color: var(--text2); line-height: 1.5;
+  }
+  .ach-icon { color: var(--accent2); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* --- CONTACT --- */
+  .contact-lead { font-size: 15px; color: var(--text2); margin-bottom: 2rem; line-height: 1.75; max-width: 480px; }
+  .contact-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact-card {
+    background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; transition: border-color 0.2s;
+    min-width: 190px;
+  }
+  .contact-card:hover { border-color: rgba(124,92,252,0.4); }
+  .cc-icon { font-size: 20px; color: var(--accent2); }
+  .cc-lbl { font-size: 11px; color: var(--text3); }
+  .cc-val { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* --- FOOTER --- */
+  footer {
+    text-align: center;
+    padding: 2rem 2.5rem;
+    font-size: 12px; color: var(--text3);
+    border-top: 1px solid var(--border2);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero { padding-top: 7rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">R<span>.</span>L</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#games">Gaming</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Open to work · QA & Game Testing</div>
+  <h1>L.<br><span class="name-accent">Raghul</span></h1>
+  <p class="hero-sub">QA Tester · Game Tester · Software Testing Fresher with an eye for bugs, broken UX, and gameplay imbalances — backed by 6+ years of real gameplay experience.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📍 Tiruppur, Tamil Nadu</span>
+    <span class="hero-tag">🎓 B.E. ECE · KLN College of Engineering</span>
+    <span class="hero-tag">🎮 6+ Years Gaming</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-fill">View my projects</a>
+    <a href="#contact" class="btn btn-outline">Get in touch</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-eyebrow">About me</div>
+  <div class="sec-title">Who I am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a final-year Electronics and Communication Engineering student at KLN College of Engineering (CGPA: 6.91, 2022–2026). My internship at Zettaone Technologies in Bengaluru gave me real-world experience in responsive web development, UI/UX prototyping in Figma, and machine learning object detection pipelines.</p>
+      <p>Beyond tech, I bring genuine gaming depth — 6 years in BGMI where I actively identified and reported bugs and hacker activities. I deeply understand game mechanics, anti-cheat systems, weapon balancing, and what shapes or breaks the player experience. I'm actively seeking an entry-level role in Game Testing, QA Testing, or Software Quality Assurance.</p>
+    </div>
+    <div class="stat-box">
+      <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">Years gaming</div></div>
+      <div class="stat"><div class="stat-num">7+</div><div class="stat-lbl">Games tested</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Projects built</div></div>
+      <div class="stat"><div class="stat-num">7+</div><div class="stat-lbl">Certifications</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-eyebrow">Experience</div>
+  <div class="sec-title">Where I've worked</div>
+  <div class="exp-card">
+    <div class="exp-top">
+      <div class="exp-title">Software Development & UI/UX Intern</div>
+      <span class="exp-badge">Jan 2026 – Mar 2026</span>
+    </div>
+    <div class="exp-company">Zettaone Technologies India Pvt. Ltd., Bengaluru</div>
+    <ul class="exp-bullets">
+      <li>Developed responsive web pages using HTML and CSS</li>
+      <li>Designed UI/UX prototypes and wireframes in Figma</li>
+      <li>Assisted in ML Object Detection via image annotation and dataset preparation</li>
+      <li>Collaborated with development teams in an Agile environment</li>
+      <li>Performed functionality validation and user experience reviews</li>
+      <li>Learned and applied Dart programming fundamentals</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-eyebrow">Skills</div>
+  <div class="sec-title">What I bring</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-head"><div class="skill-icon">🐞</div>QA & Testing</div>
+      <div class="skill-tags">
+        <span class="stag">Bug Reporting</span><span class="stag">Functional Testing</span><span class="stag">Exploratory Testing</span><span class="stag">UI/UX Testing</span><span class="stag">Regression Testing</span><span class="stag">Defect Documentation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head"><div class="skill-icon">🎮</div>Game Testing</div>
+      <div class="skill-tags">
+        <span class="stag">Gameplay Evaluation</span><span class="stag">Multiplayer Analysis</span><span class="stag">Anti-cheat Systems</span><span class="stag">Patch Analysis</span><span class="stag">Player Experience</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head"><div class="skill-icon">💻</div>Technical</div>
+      <div class="skill-tags">
+        <span class="stag">Python</span><span class="stag">JavaScript</span><span class="stag">HTML</span><span class="stag">CSS</span><span class="stag">Dart</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-head"><div class="skill-icon">🛠</div>Tools</div>
+      <div class="skill-tags">
+        <span class="stag">Figma</span><span class="stag">GitHub</span><span class="stag">MATLAB</span><span class="stag">Arduino IDE</span><span class="stag">Raspberry Pi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow">Projects</div>
+  <div class="sec-title">What I've built</div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-emoji">🧠</div>
+      <div class="proj-title">Sleep-Based Depression Classification</div>
+      <div class="proj-desc">A multi-model ensemble learning system that classifies depression risk from sleep data. Performed preprocessing, feature extraction, model training, and evaluation.</div>
+      <div class="proj-stack">
+        <span class="ptag">Python</span><span class="ptag">Machine Learning</span><span class="ptag">Ensemble Learning</span><span class="ptag">Data Analysis</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-emoji">🤖</div>
+      <div class="proj-title">Smart Robotic Boat for Plastic Waste</div>
+      <div class="proj-desc">Designed a robotic boat that detects and collects floating plastic waste using ESP32-CAM, Arduino, sensors, and motor control — focused on environmental sustainability.</div>
+      <div class="proj-stack">
+        <span class="ptag">Arduino</span><span class="ptag">ESP32-CAM</span><span class="ptag">IoT</span><span class="ptag">Embedded Systems</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-emoji">🛡️</div>
+      <div class="proj-title">Smart Wearable for Women's Safety</div>
+      <div class="proj-desc">A wearable emergency safety solution built during a hackathon, focused on real-time personal safety assistance. Delivered under tight time constraints with a team.</div>
+      <div class="proj-stack">
+        <span class="ptag">Embedded Systems</span><span class="ptag">IoT</span><span class="ptag">Hackathon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- GAMES -->
+<section id="games">
+  <div class="sec-eyebrow">Gaming experience</div>
+  <div class="sec-title">My testing ground</div>
+  <p class="games-intro">Years of competitive gaming have sharpened my ability to spot bugs, evaluate UX, analyze balancing, and understand what makes a game feel right — or wrong.</p>
+  <div class="games-grid">
+    <div class="game-card"><span class="game-em">🎯</span><div><div class="game-name">BGMI</div><div class="game-yrs"><span>6 years</span> · Bug & hacker reporting</div></div></div>
+    <div class="game-card"><span class="game-em">♟️</span><div><div class="game-name">Clash Royale</div><div class="game-yrs"><span>5+ years</span> · Card balancing, matchmaking</div></div></div>
+    <div class="game-card"><span class="game-em">🏰</span><div><div class="game-name">Clash of Clans</div><div class="game-yrs"><span>5+ years</span> · Strategy & retention</div></div></div>
+    <div class="game-card"><span class="game-em">🔫</span><div><div class="game-name">Free Fire MAX</div><div class="game-yrs"><span>4 years</span> · Battle royale mechanics</div></div></div>
+    <div class="game-card"><span class="game-em">🪖</span><div><div class="game-name">Call of Duty Mobile</div><div class="game-yrs"><span>3 years</span> · Controls & UX eval</div></div></div>
+    <div class="game-card"><span class="game-em">🌍</span><div><div class="game-name">GTA Series</div><div class="game-yrs">SA · Vice City · GTA III</div></div></div>
+    <div class="game-card"><span class="game-em">⚔️</span><div><div class="game-name">God of War</div><div class="game-yrs">Open-world gameplay</div></div></div>
+    <div class="game-card"><span class="game-em">🏎️</span><div><div class="game-name">Asphalt 9</div><div class="game-yrs">Racing · Physics eval</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-eyebrow">Achievements</div>
+  <div class="sec-title">Milestones & certifications</div>
+  <div class="ach-grid">
+    <div class="ach-item"><span class="ach-icon">🏆</span>Smart India Hackathon (Pre-SIH 2024) Participant</div>
+    <div class="ach-item"><span class="ach-icon">🔬</span>Scientific Model Contest – National Science Day 2023</div>
+    <div class="ach-item"><span class="ach-icon">📄</span>Paper presented: "Recent Inventions Using Nanotechnology"</div>
+    <div class="ach-item"><span class="ach-icon">💻</span>Web Development Workshop – NIT Tiruchirappalli</div>
+    <div class="ach-item"><span class="ach-icon">🤖</span>AI Workshop – IIT Madras Association</div>
+    <div class="ach-item"><span class="ach-icon">🥽</span>AR/VR Voyage Workshop</div>
+    <div class="ach-item"><span class="ach-icon">👑</span>President, English Club – Leadership & event coordination</div>
+    <div class="ach-item"><span class="ach-icon">🎤</span>Event Lead – Technical Paper Presentation</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-eyebrow">Contact</div>
+  <div class="sec-title">Let's connect</div>
+  <p class="contact-lead">I'm actively looking for QA / Game Testing opportunities. Whether it's a full-time role, internship, or project — I'd love to hear from you.</p>
+  <div class="contact-grid">
+    <a href="mailto:lraghul12@gmail.com" class="contact-card">
+      <span class="cc-icon">✉️</span>
+      <div><div class="cc-lbl">Email</div><div class="cc-val">lraghul12@gmail.com</div></div>
+    </a>
+    <a href="tel:+918838391952" class="contact-card">
+      <span class="cc-icon">📞</span>
+      <div><div class="cc-lbl">Phone</div><div class="cc-val">+91 88383 91952</div></div>
+    </a>
+    <a href="https://linkedin.com/in/raghul-l-75230927a" target="_blank" class="contact-card">
+      <span class="cc-icon">💼</span>
+      <div><div class="cc-lbl">LinkedIn</div><div class="cc-val">raghul-l-75230927a</div></div>
+    </a>
+    <a href="https://github.com/raghul47171030" target="_blank" class="contact-card">
+      <span class="cc-icon">🐙</span>
+      <div><div class="cc-lbl">GitHub</div><div class="cc-val">raghul47171030</div></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  Designed & built · Raghul L · 2025
+</footer>
+
+</body>
+</html>
